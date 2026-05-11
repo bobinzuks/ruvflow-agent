@@ -85,8 +85,8 @@ async function runAgent(prompt) {
         else if (call.tool === 'read_file') result = await tool_read_file(call.path);
         else if (call.tool === 'write_file') result = await tool_write_file(call.path, call.content);
         else result = 'unknown tool';
-        console.log('  → ' + String(result).slice(0, 120));
-        toolResults += call.tool + ' result:\n' + String(result).slice(0, 800) + '\n\n';
+        console.log("  →", String(result).slice(0, 300)));
+        toolResults += call.tool + ' result:\n' + String(result).slice(0, 3000) + '\n\n';
       } catch(e) {}
     }
 
